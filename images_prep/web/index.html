@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Подготовка снимков</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Подготовка снимков</h1>
+      <p>Преобразуйте снимки в JPEG без EXIF и соберите их в ZIP с заготовкой разметки.</p>
+    </header>
+
+    <section class="panel" aria-labelledby="sources-heading">
+      <div class="row heading">
+        <h2 id="sources-heading">Исходные данные</h2>
+        <button id="choose" type="button" disabled>Добавить…</button>
+      </div>
+      <p id="empty">Выберите снимки, папки или ZIP-архивы.</p>
+      <ul id="sources"></ul>
+      <div class="row bottom">
+        <button id="process" class="primary" type="button" disabled>Обработать снимки</button>
+        <button id="save-again" type="button" hidden>Сохранить ZIP…</button>
+      </div>
+    </section>
+
+    <div id="status" role="status" aria-live="polite"></div>
+    <pre id="result" hidden></pre>
+  </main>
+
+  <!-- Навигация общая. Скрипт показывает действия выбора или форму сохранения. -->
+  <dialog id="picker" aria-labelledby="picker-title">
+    <div class="row heading">
+      <h2 id="picker-title"></h2>
+      <button id="close" type="button">Закрыть</button>
+    </div>
+    <nav class="row shortcuts" aria-label="Быстрые переходы">
+      <button id="parent" type="button">↑ Вверх</button>
+      <button type="button" data-directory="">Домашняя папка</button>
+      <button type="button" data-directory="/">Компьютер</button>
+      <button type="button" data-directory="/mnt">Подключённые диски</button>
+    </nav>
+    <nav id="location" class="row" aria-label="Путь к текущей папке"></nav>
+    <div id="entries" aria-label="Содержимое папки"></div>
+    <p id="picker-status" role="status" aria-live="polite"></p>
+    <form id="save-form" hidden>
+      <label for="archive-name">Имя архива</label>
+      <div class="row">
+        <input id="archive-name" type="text" required>
+        <button id="save" class="primary" type="submit">Сохранить здесь</button>
+      </div>
+    </form>
+    <div id="source-actions" class="row">
+      <button id="add-folder" type="button">Добавить папку с подпапками</button>
+      <button id="add-files" class="primary" type="button" disabled>Добавить выбранные</button>
+    </div>
+  </dialog>
+</body>
+</html>

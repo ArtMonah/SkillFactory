@@ -1,0 +1,91 @@
+:root {
+  color-scheme: light;
+  font: 16px/1.5 system-ui, sans-serif;
+  color: #172a26;
+  background: #f0f3ef;
+}
+
+* { box-sizing: border-box; }
+
+/* Правила раскладки не должны показывать элементы, скрытые через hidden. */
+[hidden] { display: none !important; }
+
+body { margin: 0; }
+main { width: min(52rem, calc(100% - 2rem)); margin: clamp(2rem, 8vh, 6rem) auto; }
+header { margin-bottom: 2rem; }
+h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.25rem); letter-spacing: -.05em; }
+h2 { margin: 0; font-size: 1.15rem; }
+p { margin: .5rem 0; }
+header p, #empty, #location { color: #4a6058; }
+
+.panel, dialog {
+  padding: clamp(1rem, 4vw, 1.75rem);
+  border: 1px solid #c9d4cd;
+  border-radius: 1rem;
+  background: #fff;
+}
+dialog { color: inherit; width: min(44rem, calc(100% - 2rem)); }
+dialog::backdrop { background: rgb(17 34 29 / 54%); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+.heading { justify-content: space-between; }
+.bottom { margin-top: 1rem; }
+.shortcuts { margin: 1rem 0 .4rem; }
+
+button, input { font: inherit; }
+button {
+  padding: .5rem .8rem;
+  border: 1px solid #bdcbc3;
+  border-radius: .55rem;
+  color: inherit;
+  background: #fff;
+  cursor: pointer;
+}
+button:hover:enabled { background: #edf5ef; }
+button:focus-visible, input:focus-visible { outline: 2px solid #107852; outline-offset: 3px; }
+button:disabled { opacity: .48; cursor: default; }
+.primary { color: #fff; background: #155945; border-color: #155945; font-weight: 600; }
+.primary:hover:enabled { background: #0e4635; }
+
+ul { padding: 0; margin: .75rem 0 0; list-style: none; }
+li { display: flex; align-items: center; justify-content: space-between; gap: .7rem; }
+li + li { margin-top: .5rem; }
+li span, #location, #status, #picker-status { overflow-wrap: anywhere; }
+
+/* Длинный список прокручивается внутри диалога, оставляя кнопки под ним. */
+#entries {
+  height: clamp(7rem, 40vh, 19rem);
+  overflow: auto;
+  border: 1px solid #d6dfd8;
+  border-radius: .55rem;
+  padding: .45rem;
+}
+#entries label, .directory, #entries .file {
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+  width: 100%;
+  padding: .45rem .6rem;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+#entries label { cursor: pointer; }
+#entries label:hover { background: #edf5ef; }
+.directory { border-color: transparent; color: #155945; }
+.directory::before { content: "▸"; }
+#entries .file { color: #4a6058; }
+#location { margin: .5rem 0; font-size: .9rem; }
+#location button { padding: .2rem .45rem; color: #155945; }
+#location span { font-weight: 600; }
+
+/* Резервируем место, чтобы короткое сообщение не сдвигало кнопки. */
+#picker-status { min-height: 1.5rem; }
+#archive-name {
+  min-width: 9rem;
+  flex: 1;
+  padding: .5rem;
+  border: 1px solid #bdcbc3;
+  border-radius: .55rem;
+}
+#save-form label { display: block; margin-bottom: .35rem; }
+#status { margin-top: 1rem; }
+#result { padding: 1rem; border-radius: .55rem; background: #e3ede6; white-space: pre-wrap; overflow-wrap: anywhere; }
