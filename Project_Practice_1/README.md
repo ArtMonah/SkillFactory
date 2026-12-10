@@ -101,13 +101,13 @@
 
 При запуске создаются или заполняются `data/`, `field_archives/`, `calibrated_archives/` и `canopy_results/`. Отдельные снимки, ZIP, CSV, журналы и карточки из этих папок хранятся локально. [Правила исключения из Git](.gitignore).
 
-## Как запустить в VS Code и Rocky Linux
+## Как запустить локально в JupyterLab или VS Code
 
-Откройте репозиторий в окне VS Code, подключённом к WSL. Понадобятся Python 3.12 с поддержкой `venv`, расширения Python и Jupyter. Выполните из корня репозитория. [Выбор ядра Jupyter в VS Code](https://code.visualstudio.com/docs/datascience/jupyter-kernel-management).
+Для запуска в Linux или WSL нужен Python 3.12 с поддержкой `venv`. Из корня репозитория создайте и активируйте окружение, затем установите зависимости по инструкции для CPU или NVIDIA ниже. В обоих случаях команда `python -m pip install -r requirements.txt` установит и JupyterLab.
 
 ```bash
 cd Project_Practice_1
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 ```
 
@@ -147,9 +147,23 @@ install -m 600 .env.example .env
 
 Впишите значение после `HF_TOKEN=` в `.env` рядом с блокнотом. Пустое значение означает анонимную загрузку. Непустая переменная окружения `HF_TOKEN` имеет приоритет над файлом. Блокнот передаёт токен при загрузке процессора и весов, не выводя его в ячейках. `.env` исключён из Git, в репозиторий входит пустой шаблон [`.env.example`](.env.example).
 
-### Блокнот и запуск из терминала
+### JupyterLab
 
-Откройте [локальный блокнот](<Practice_Project_First_(Jupyter Notebook).ipynb>), выберите `.venv/bin/python` через **Select Kernel** и выполните все ячейки сверху вниз. Модель выбирает CUDA при её доступности. `TCD_DEVICE=cuda` завершает прогон с ошибкой, если ядро не видит GPU. Для запуска с `b0` на CPU можно задать переменные окружения в терминале или изменить значение `MODEL_SIZE` в ячейке загрузки модели.
+После установки зависимостей запустите JupyterLab из папки `Project_Practice_1/` с активной `.venv`.
+
+```bash
+jupyter lab 'Practice_Project_First_(Jupyter Notebook).ipynb'
+```
+
+Если браузер не открылся автоматически, перейдите по локальной ссылке из терминала. Если JupyterLab предложит выбрать ядро, укажите **Python 3 (ipykernel)**. Выполните все ячейки через **Run → Run All Cells**.
+
+### VS Code
+
+Установите расширения Python и Jupyter. При работе в WSL откройте репозиторий в окне VS Code, подключённом к WSL. Откройте [локальный блокнот](<Practice_Project_First_(Jupyter Notebook).ipynb>), выберите `.venv/bin/python` через **Select Kernel** и выполните все ячейки сверху вниз. [Выбор ядра Jupyter в VS Code](https://code.visualstudio.com/docs/datascience/jupyter-kernel-management).
+
+### Запуск из терминала через nbconvert
+
+Модель выбирает CUDA при её доступности. `TCD_DEVICE=cuda` завершает прогон с ошибкой, если ядро не видит GPU. Для запуска с `b0` на CPU можно задать переменные окружения в терминале или изменить значение `MODEL_SIZE` в ячейке загрузки модели.
 
 После обновления зависимостей перезапустите ядро блокнота. Пакет `ipywidgets` из `requirements.txt` позволяет `tqdm` показывать прогресс загрузки в Jupyter. [Установка Jupyter Widgets](https://ipywidgets.readthedocs.io/en/stable/user_install.html).
 
