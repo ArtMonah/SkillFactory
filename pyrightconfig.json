@@ -1,0 +1,8 @@
+{
+  "executionEnvironments": [
+    {
+      "root": "Project_Practice_1",
+      "extraPaths": ["Project_Practice_1/.venv/lib/python3.12/site-packages"]
+    }
+  ]
+}

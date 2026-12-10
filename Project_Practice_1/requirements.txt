@@ -1,0 +1,14 @@
+anywidget==0.11.0
+gdown==5.2.2
+huggingface-hub==0.36.2
+ipykernel==7.4.0
+ipywidgets==8.1.9
+matplotlib==3.10.8
+nbconvert==7.17.2
+numpy==2.2.6
+pandas==2.2.3
+Pillow==12.2.0
+python-dotenv==1.2.2
+scipy==1.16.3
+torch==2.11.0
+transformers==4.57.6

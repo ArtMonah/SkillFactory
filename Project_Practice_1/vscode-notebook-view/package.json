@@ -1,0 +1,33 @@
+{
+  "name": "canopy-notebook-view",
+  "displayName": "Canopy Notebook View",
+  "description": "Fold the code of the SkillFactory canopy notebook in VS Code.",
+  "version": "0.1.2",
+  "publisher": "skillfactory-local",
+  "engines": { "vscode": "^1.100.0" },
+  "extensionKind": ["workspace"],
+  "main": "./extension.js",
+  "activationEvents": ["onNotebook:jupyter-notebook"],
+  "contributes": {
+    "commands": [
+      {
+        "command": "canopyNotebook.hideCode",
+        "title": "Скрыть код",
+        "category": "Мониторинг экосистемы",
+        "enablement": "canopyNotebook.active"
+      },
+      {
+        "command": "canopyNotebook.showCode",
+        "title": "Показать код",
+        "category": "Мониторинг экосистемы",
+        "enablement": "canopyNotebook.active"
+      }
+    ],
+    "menus": {
+      "notebook/toolbar": [
+        { "command": "canopyNotebook.hideCode", "when": "canopyNotebook.active", "group": "navigation@90" },
+        { "command": "canopyNotebook.showCode", "when": "canopyNotebook.active", "group": "navigation@91" }
+      ]
+    }
+  }
+}

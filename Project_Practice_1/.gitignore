@@ -1,0 +1,38 @@
+# Окружение и локальные настройки
+.venv/
+.env
+.env.*
+!/.env.example
+.vscode/
+.cache/
+.ruff_cache/
+
+# Файлы Python и Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Архивы, распакованные снимки и результаты локальных прогонов
+/data/
+/field_archives/
+/calibrated_archives/
+/canopy_results/
+*.zip
+*.tar
+*.tar.gz
+*.jpg
+*.jpeg
+*.png
+*.tif
+*.tiff
+*.webp
+*.csv
+*.executed.ipynb
+*.vsix
+*.safetensors
+*.pt
+*.pth
+
+# Иллюстрации для README
+!/images/control-corridor.png
+!/images/priority-queue.png
